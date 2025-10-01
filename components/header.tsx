@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Menu, X, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -33,6 +34,12 @@ export function Header() {
             >
               Our Services
             </button>
+            <Link
+              href="/work"
+              className="text-sm hover:text-primary transition-colors duration-300"
+            >
+              Our Work
+            </Link>
             <button
               onClick={() => scrollToSection("portfolio")}
               className="text-sm hover:text-primary transition-colors duration-300"
@@ -84,6 +91,13 @@ export function Header() {
             >
               Our Services
             </button>
+            <Link
+              href="/work"
+              className="text-sm hover:text-primary transition-colors duration-300 text-left"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Our Work
+            </Link>
             <button
               onClick={() => scrollToSection("portfolio")}
               className="text-sm hover:text-primary transition-colors duration-300 text-left"

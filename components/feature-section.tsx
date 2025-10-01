@@ -30,13 +30,36 @@ export function FeatureSection() {
             </button>
           </div>
 
-          {/* Center Image */}
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-            <img
-              src="/elegant-event-setup-with-beautiful-table-decoratio.jpg"
-              alt="Elegant event setup"
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-            />
+          {/* Center Image Grid */}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+              <img
+                src="/elegant-event-setup-with-beautiful-table-decoratio.jpg"
+                alt="Elegant event setup"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+              <img
+                src="/wedding-ceremony-setup.jpg"
+                alt="Wedding ceremony setup"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+              <img
+                src="/corporate-event.jpg"
+                alt="Corporate event"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+              <img
+                src="/birthday-party.jpg"
+                alt="Birthday party"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
           </div>
 
           {/* Right CTA */}

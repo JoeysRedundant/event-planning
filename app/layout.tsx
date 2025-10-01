@@ -1,4 +1,4 @@
-import type React from "react"
+import React from "react"
 import { GeistSans } from "geist/font/sans"
 import { Playfair_Display } from "next/font/google"
 import "./globals.css"
