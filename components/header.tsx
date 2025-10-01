@@ -4,11 +4,20 @@ import { useState } from "react"
 import { Menu, X, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { useRouter, usePathname } from "next/navigation"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const router = useRouter()
+  const pathname = usePathname()
 
   const scrollToSection = (id: string) => {
+    // If we're not on the home page, navigate to home first
+    if (pathname !== '/') {
+      router.push(`/#${id}`)
+      return
+    }
+    
     const element = document.getElementById(id)
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -16,15 +25,23 @@ export function Header() {
     }
   }
 
+  const goToHome = () => {
+    router.push('/')
+    setIsMenuOpen(false)
+  }
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border transition-all duration-300">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center gap-2">
+          <button 
+            onClick={goToHome}
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity duration-300"
+          >
             <div className="w-6 h-6 bg-foreground transition-transform duration-300 hover:scale-110" />
             <span className="font-sans text-sm font-medium tracking-wide uppercase">Elegant Events</span>
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
